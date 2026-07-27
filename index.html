@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Soul — A Joyful Path to AI Engineer × Artist</title>
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #1a1926;
+    --surface-2: #232135;
+    --ink: #fffffe;
+    --ink-soft: #a7a9be;
+    --accent: #ff8906;
+    --accent-2: #f25f4c;
+    --accent-3: #e53170;
+    --mint: #2cb67d;
+    --violet: #7f5af0;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .star { position: absolute; border-radius: 50%; background: #fff; opacity: .5; animation: twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100% { opacity:.15; } 50% { opacity:.7; } }
+
+  header {
+    position: relative; z-index: 1;
+    padding: 96px 24px 72px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% -20%, rgba(127,90,240,.35), transparent 60%),
+                radial-gradient(ellipse at 80% 10%, rgba(229,49,112,.18), transparent 50%);
+  }
+  .eyebrow {
+    display: inline-block; padding: 6px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); color: var(--ink-soft);
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--violet));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    max-width: 640px; margin: 20px auto 0; color: var(--ink-soft); font-size: 1.1rem;
+  }
+  .superpower {
+    max-width: 720px; margin: 40px auto 0; padding: 22px 28px;
+    background: linear-gradient(135deg, rgba(127,90,240,.16), rgba(44,182,125,.12));
+    border: 1px solid rgba(127,90,240,.35); border-radius: var(--radius);
+    font-size: 1rem; color: var(--ink);
+    text-align: left;
+  }
+  .superpower strong { color: var(--mint); }
+
+  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 24px 24px 80px; }
+
+  .timeline { position: relative; margin-top: 40px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 27px; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(var(--accent), var(--accent-3), var(--violet), var(--mint));
+    border-radius: 3px; opacity: .6;
+  }
+  .phase {
+    position: relative; margin: 0 0 36px 72px;
+    background: var(--surface); border: 1px solid rgba(255,255,255,.07);
+    border-radius: var(--radius); padding: 28px 30px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .phase:hover { transform: translateX(6px); border-color: rgba(255,255,255,.22); }
+  .phase-num {
+    position: absolute; left: -72px; top: 24px;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; background: var(--surface-2);
+    border: 3px solid var(--accent); box-shadow: 0 0 24px rgba(255,137,6,.25);
+  }
+  .phase:nth-child(2) .phase-num { border-color: var(--accent-2); box-shadow: 0 0 24px rgba(242,95,76,.25); }
+  .phase:nth-child(3) .phase-num { border-color: var(--accent-3); box-shadow: 0 0 24px rgba(229,49,112,.25); }
+  .phase:nth-child(4) .phase-num { border-color: var(--violet);  box-shadow: 0 0 24px rgba(127,90,240,.3); }
+  .phase:nth-child(5) .phase-num { border-color: var(--mint);    box-shadow: 0 0 24px rgba(44,182,125,.3); }
+  .phase h2 { font-size: 1.35rem; margin-bottom: 4px; letter-spacing: -.01em; }
+  .when { font-size: .85rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; }
+  .phase p { color: var(--ink-soft); margin-bottom: 12px; }
+  .phase p strong, .phase li strong { color: var(--ink); }
+  .phase a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted rgba(255,137,6,.5); }
+  .phase a:hover { border-bottom-style: solid; }
+  ul.todo { list-style: none; margin-top: 14px; }
+  ul.todo li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    color: var(--ink-soft); transition: background .2s;
+  }
+  ul.todo li:hover { background: rgba(255,255,255,.05); }
+  ul.todo li .box {
+    flex: 0 0 auto; width: 20px; height: 20px; margin-top: 3px;
+    border: 2px solid var(--ink-soft); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: transparent; transition: all .2s;
+  }
+  ul.todo li.done .box { background: var(--mint); border-color: var(--mint); color: #0f0e17; }
+  ul.todo li.done { text-decoration: line-through; opacity: .55; }
+  .joy {
+    margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+    background: rgba(255,137,6,.08); border-left: 3px solid var(--accent);
+    font-size: .95rem; color: var(--ink);
+  }
+  .joy::before { content: "✦ Joy rule — "; font-weight: 700; color: var(--accent); }
+
+  .footer-card {
+    margin: 56px 0 0 0; text-align: center;
+    background: linear-gradient(135deg, rgba(127,90,240,.18), rgba(229,49,112,.14));
+    border: 1px solid rgba(127,90,240,.35); border-radius: var(--radius); padding: 36px 28px;
+  }
+  .footer-card h2 { font-size: 1.4rem; margin-bottom: 10px; }
+  .footer-card p { color: var(--ink-soft); max-width: 560px; margin: 0 auto; }
+  .progress-wrap { max-width: 480px; margin: 22px auto 0; }
+  .progress-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--violet));
+    transition: width .5s ease;
+  }
+  .progress-label { margin-top: 8px; font-size: .85rem; color: var(--ink-soft); }
+  footer.credits { text-align: center; padding: 32px 20px 48px; color: var(--ink-soft); font-size: .85rem; position: relative; z-index: 1; }
+  @media (max-width: 640px) {
+    .phase { margin-left: 56px; padding: 22px 20px; }
+    .phase-num { left: -58px; width: 44px; height: 44px; font-size: 19px; }
+    .timeline::before { left: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="eyebrow">AI Soul · Leon's Field Guide</div>
+  <h1>AI Algorithm Engineer<br><span class="grad">× Artist</span></h1>
+  <p class="sub">A joyful learning path from human–machine interaction &amp; cognitive load research to building — and performing with — intelligent machines.</p>
+  <div class="superpower">
+    <strong>Your unfair advantage:</strong> the AI art world is full of people who can train models but have no idea how humans perceive, attend, or feel. You already know that part. Everything below builds toward the intersection nobody else can claim.
+  </div>
+</header>
+
+<main>
+  <div class="timeline">
+
+    <section class="phase">
+      <div class="phase-num">🎨</div>
+      <h2>Play Before Theory</h2>
+      <div class="when">Weeks 1–4</div>
+      <p>Start with creative coding, not math. Instant visual feedback keeps the dopamine loop alive while your hands learn the syntax.</p>
+      <ul class="todo">
+        <li><span class="box">✓</span><span>Learn <strong>p5.js</strong> with <a href="https://thecodingtrain.com" target="_blank">The Coding Train</a> (Daniel Shiffman) — every session ends with something you can <em>see</em></span></li>
+        <li><span class="box">✓</span><span>Get comfy with <strong>Python</strong> through small toys: generate patterns, glitch images, sonify data</span></li>
+        <li><span class="box">✓</span><span>Make one small weird thing per week and keep it, however ugly</span></li>
+      </ul>
+      <div class="joy">if a week produces nothing visible, you're doing it wrong.</div>
+    </section>
+
+    <section class="phase">
+      <div class="phase-num">🧠</div>
+      <h2>ML With Your Hands</h2>
+      <div class="when">Months 2–4</div>
+      <p>Top-down learning: train real models on day one, let the math chase your curiosity instead of gatekeeping it.</p>
+      <ul class="todo">
+        <li><span class="box">✓</span><span>Do <a href="https://course.fast.ai" target="_blank"><strong>fast.ai — Practical Deep Learning for Coders</strong></a> end to end</span></li>
+        <li><span class="box">✓</span><span>Watch <a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank"><strong>3Blue1Brown's neural network series</strong></a> when you crave intuition</span></li>
+        <li><span class="box">✓</span><span>Rebuild small things: a style-transfer toy, a tiny GAN trained on your own sketches</span></li>
+        <li><span class="box">✓</span><span>Use your cognitive-load training to read what a model is "attending" to — you'll be unusually good at this</span></li>
+      </ul>
+      <div class="joy">every concept must touch one of your own images, sounds, or sketches within 48 hours.</div>
+    </section>
+
+    <section class="phase">
+      <div class="phase-num">✨</div>
+      <h2>The Generative Art Stack</h2>
+      <div class="when">Months 4–8</div>
+      <p>Learn diffusion models and LLMs first as <em>instruments</em>, then open the hood.</p>
+      <ul class="todo">
+        <li><span class="box">✓</span><span>Run <strong>Stable Diffusion locally</strong> with <a href="https://www.comfy.org" target="_blank"><strong>ComfyUI</strong></a> — node-based and wonderfully HCI-friendly</span></li>
+        <li><span class="box">✓</span><span>Fine-tune with <strong>LoRA</strong> on your own imagery and visual language</span></li>
+        <li><span class="box">✓</span><span>Prompt, steer, and script <strong>LLMs</strong> for text-based and interactive work</span></li>
+        <li><span class="box">✓</span><span>Add <a href="https://derivative.ca" target="_blank"><strong>TouchDesigner</strong></a> if you're drawn to real-time &amp; installation art</span></li>
+      </ul>
+      <div class="joy">treat every model like a strange new instrument — play it badly in public early.</div>
+    </section>
+
+    <section class="phase">
+      <div class="phase-num">🔮</div>
+      <h2>Your Unfair Advantage</h2>
+      <div class="when">Ongoing</div>
+      <p>Build projects at the intersection only you can claim. One body of work, two audiences: galleries <em>and</em> hiring managers.</p>
+      <ul class="todo">
+        <li><span class="box">✓</span><span>Interactive pieces that respond to a <strong>viewer's attention</strong></span></li>
+        <li><span class="box">✓</span><span>Tools that <strong>visualize a model's "cognitive load"</strong> — attention maps as art</span></li>
+        <li><span class="box">✓</span><span>Co-creation interfaces that <strong>respect human working memory</strong></span></li>
+        <li><span class="box">✓</span><span>Write a short essay or devlog for each piece — the thinking is part of the portfolio</span></li>
+      </ul>
+      <div class="joy">same projects, two audiences — never build twice.</div>
+    </section>
+
+    <section class="phase">
+      <div class="phase-num">🚀</div>
+      <h2>Community &amp; Shipping</h2>
+      <div class="when">Ongoing</div>
+      <p>Work in the open. The field moves fast and community is the compass.</p>
+      <ul class="todo">
+        <li><span class="box">✓</span><span>Share everything on <strong>GitHub</strong> (this repo is the start!)</span></li>
+        <li><span class="box">✓</span><span>Submit to the <strong>NeurIPS Creative AI track</strong> and Processing Community Day</span></li>
+        <li><span class="box">✓</span><span>Apply for <strong>artist-in-residence programs</strong> (Google Arts &amp; Culture, STEAM residencies)</span></li>
+        <li><span class="box">✓</span><span>Contribute to one <strong>open-source creative-ML tool</strong> — hiring managers notice</span></li>
+      </ul>
+      <div class="joy">ship before you're ready; the internet is kinder to unfinished art than silence.</div>
+    </section>
+
+  </div>
+
+  <div class="footer-card">
+    <h2>The Time Math</h2>
+    <p>8–10 hours a week → conversational in one year, dangerous in two.<br>
+    The core loop the whole way: <strong style="color:var(--ink)">make a small weird thing every week</strong>, and let the theory chase the curiosity — never the reverse.</p>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+      <div class="progress-label" id="label">0 of 19 steps checked — click any step to track your journey ✦</div>
+    </div>
+  </div>
+</main>
+
+<footer class="credits">AI Soul · begun July 2026 · from HMI &amp; cognitive load → engineer × artist</footer>
+
+<script>
+  // twinkling stars
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.2 + 0.6;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*4}s;`;
+    stars.appendChild(s);
+  }
+  // checkable steps (in-memory for this visit)
+  const items = document.querySelectorAll('ul.todo li');
+  const fill = document.getElementById('fill');
+  const label = document.getElementById('label');
+  function refresh() {
+    const done = document.querySelectorAll('ul.todo li.done').length;
+    const pct = Math.round(done / items.length * 100);
+    fill.style.width = pct + '%';
+    label.textContent = done === items.length
+      ? 'All ' + items.length + ' steps checked — go make something weird 🎉'
+      : done + ' of ' + items.length + ' steps checked — click any step to track your journey ✦';
+  }
+  items.forEach(li => li.addEventListener('click', () => { li.classList.toggle('done'); refresh(); }));
+</script>
+</body>
+</html>
